@@ -1,0 +1,13 @@
+__pycache__/
+.codegraph/
+.projectmem/
+*.pyc
+*.tmp.*
+*.raw.json
+accounts.local.json
+fonts/
+references/
+preview/
+build/
+data/id_references.json
+output/WCF_Mockup_Ch1_v2.pdf

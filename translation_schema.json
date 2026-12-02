@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "chapter_num": { "type": "integer" },
+    "title_en": { "type": "string" },
+    "title_id": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section_id": { "type": "string" },
+          "english_modern_annotated": { "type": "string" },
+          "indonesian_annotated": { "type": "string" },
+          "english_modern_before_list": { "type": "string" },
+          "english_modern_after_list": { "type": "string" },
+          "indonesian_before_list": { "type": "string" },
+          "indonesian_after_list": { "type": "string" },
+          "book_list_id": {
+            "type": "object",
+            "properties": {
+              "old_testament": { "type": "array", "items": { "type": "string" } },
+              "new_testament": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": ["old_testament", "new_testament"]
+          },
+          "scripture_proofs_id": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": { "type": "string" },
+                "ref_id": { "type": "string" }
+              },
+              "required": ["key", "ref_id"]
+            }
+          },
+          "footnotes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "num": { "type": "integer" },
+                "text": { "type": "string" }
+              },
+              "required": ["num", "text"]
+            }
+          }
+        },
+        "required": [
+          "section_id",
+          "english_modern_annotated",
+          "indonesian_annotated",
+          "scripture_proofs_id",
+          "footnotes"
+        ]
+      }
+    }
+  },
+  "required": ["chapter_num", "title_en", "title_id", "sections"]
+}
