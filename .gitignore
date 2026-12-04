@@ -11,3 +11,4 @@ preview/
 build/
 data/id_references.json
 output/WCF_Mockup_Ch1_v2.pdf
+review_app.db*

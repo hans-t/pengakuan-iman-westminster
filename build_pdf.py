@@ -36,10 +36,31 @@ def smart_title_en(s):
     return " ".join(out)
 
 
+MINOR_ID_WORDS = {"dan", "yang", "atau", "di", "ke", "dari", "pada", "kepada", "untuk", "atas", "sesudah", "setelah", "dengan", "tentang", "sebagai", "serta"}
+
+
+def _cap(token):
+    return re.sub(r"^([^A-Za-z]*)([A-Za-z])(.*)$", lambda m: m.group(1) + m.group(2).upper() + m.group(3).lower(), token)
+
 def smart_title_id(s):
     if not s:
         return s
-    return s.title() if s.isupper() else s
+    words = s.split(" ")
+    out = []
+    for idx, w in enumerate(words):
+        low = w.lower()
+        if idx > 0 and low in MINOR_ID_WORDS:
+            out.append(low)
+        elif "-" in w:
+            parts = w.split("-")
+            stems = [re.sub(r"[^a-z]", "", p.lower()) for p in parts]
+            if len(parts) == 2 and stems[0] and stems[0] == stems[1]:
+                out.append("-".join(_cap(p) for p in parts))
+            else:
+                out.append(_cap(parts[0]) + "-" + "-".join(p.lower() for p in parts[1:]))
+        else:
+            out.append(_cap(w))
+    return " ".join(out)
 
 
 def inline_to_typst_wcf(text, proof_keys):
@@ -63,11 +84,11 @@ def inline_to_typst_wcf(text, proof_keys):
             wj = "\u2060"
             if sym in proof_keys:
                 out.append(
-                    f'{wj}{gap}#super(size: 0.72em)[#text(fill: black, style: "italic")[{escape_typst_plain(sym)}]]'
+                    f'{wj}{gap}#super(size: 0.72em)[#text(font: "{APPARATUS_FONT}", weight: "bold", fill: black)[{escape_typst_plain(sym)}]]'
                 )
             else:
                 out.append(
-                    f'{wj}{gap}#super(size: 0.72em)[#text(fill: black, weight: "bold")[{escape_typst_plain(sym)}]]'
+                    f'{wj}{gap}#super(size: 0.72em)[#text(font: "{BOOK_FONT}", style: "italic", weight: "bold", fill: black)[{escape_typst_plain(sym)}]]'
                 )
         else:
             out.append(escape_typst_plain(tok))
@@ -176,7 +197,7 @@ def _section_typst(sec, body_font, body_sz, body_lead, proof_sz, proof_lead, is_
 
         band_inner = []
         if proofs_id:
-            band_inner.append(f'#strong[Ayat Alkitab] — {proofs_str}')
+            band_inner.append(f'#strong[Ayat Alkitab]: {proofs_str}')
         if footnotes:
             fn_lines = [
                 f'#strong[#super(size: 0.78em)[{fn["num"]}]] {inline_to_typst_wcf(fn["text"], set())}'
@@ -184,12 +205,12 @@ def _section_typst(sec, body_font, body_sz, body_lead, proof_sz, proof_lead, is_
             ]
             if proofs_id:
                 band_inner.append("#v(10pt)")
-            band_inner.append('#strong[Catatan] — ' + "  ".join(fn_lines))
+            band_inner.append('#strong[Catatan]: ' + "  ".join(fn_lines))
         if sec.get("is_rcf_revised"):
             yr = sec.get("rcf_year") or "OPC"
             band_inner.append(
-                f'#v(6pt)#text(size: {proof_sz - 0.5:.1f}pt, style: "italic", fill: rgb("#444444"))'
-                f'[Catatan edisi: Bagian ini mengikuti teks revisi Amerika/OPC ({escape_typst_plain(str(yr))}) sesuai Modern Version Chad van Dixhoorn.]'
+                f'#v(6pt)#text(size: {proof_sz - 0.5:.1f}pt, fill: rgb("#444444"))'
+                f'[#strong[Catatan edisi]: Bagian ini mengikuti teks revisi Amerika/OPC ({escape_typst_plain(str(yr))}) sesuai _Modern Version_ Chad Van Dixhoorn.]'
             )
 
         band_body = "\n    ".join(band_inner)
@@ -278,9 +299,9 @@ def _preamble_typst():
 
 def _cover_typst(is_mockup=True):
     subtitle_ed = (
-        "Bilingual Edition · Chapter 1 Mockup"
+        "Edisi Dwibahasa · Mockup Bab 1"
         if is_mockup
-        else "Bilingual Edition · Chapters 1–33"
+        else "Edisi Dwibahasa · Bab 1—33"
     )
     return f'''#page(header: none, footer: none)[
   #v(4.2cm)
@@ -298,7 +319,7 @@ def _cover_typst(is_mockup=True):
   #v(8pt)
   #set text(font: "{BOOK_FONT}", size: 10pt, fill: rgb("#333333"))
   #set par(leading: 5.5pt, spacing: 5pt, justify: false)
-  Teks bahasa Inggris (#emph[Modern Version]) beserta penomoran pasal dan ayat pembuktian Alkitab diadaptasi dari:
+  Teks bahasa Inggris (#emph[Modern Version]) beserta penomoran pasal dan ayat pembuktian Alkitab diadaptasi dari
 
   #pad(left: 14pt)[
     #par(first-line-indent: (amount: -14pt, all: true))[
@@ -365,7 +386,7 @@ def build(mockup=True):
         assert not missing, f"Missing translated chapters: {missing}"
         target_nums = list(range(1, 34))
         typ_path = os.path.join(config.BUILD_DIR, "wcf_bilingual.typ")
-        pdf_path = os.path.join(config.OUT_DIR, "Pengakuan_Iman_Westminster_Bilingual.pdf")
+        pdf_path = os.path.join(config.OUT_DIR, "Pengakuan_Iman_Westminster_Dwibahasa.pdf")
 
     first_ch = translated[target_nums[0]]
     first_lbl = f'Chapter {first_ch["chapter_num"]} · {smart_title_en(first_ch["title_en"])}'
@@ -391,9 +412,9 @@ def build(mockup=True):
     doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     doc.subset_fonts()
     doc.set_metadata({
-        "title": "Pengakuan Iman Westminster — Bilingual (English & Indonesian)",
+        "title": "Pengakuan Iman Westminster — Dwibahasa (English & Bahasa Indonesia)",
         "subject": "Westminster Confession of Faith (Modern Study Version & Indonesian)",
-        "creator": "Typst / WCF Bilingual Class Reference Builder",
+        "creator": "Typst",
     })
     try:
         doc.save(pdf_path, garbage=3, deflate=True)

@@ -1,0 +1,104 @@
+{
+  "chapter_num": 32,
+  "title_en": "OF THE STATE OF MEN AFTER DEATH, AND OF THE RESURRECTION OF THE DEAD",
+  "title_id": "KEADAAN MANUSIA SESUDAH KEMATIAN DAN KEBANGKITAN ORANG MATI",
+  "sections": [
+    {
+      "section_id": "32.1",
+      "english_modern_annotated": "After death, the bodies of men decay and return to dust,^a^ but their souls, which neither die nor sleep, having an immortal existence, return immediately to God, who gave them.^b^ The souls of the righteous are then made perfect in holiness and received into the highest heavens, where they behold the face of God in light and glory as they wait for the full redemption of their bodies.^c^ The souls of the wicked are cast into hell, where they remain in torments and utter darkness as they are kept for the judgment of the great day.^d^ Scripture recognizes no other place except these two for the souls which have been separated from their bodies.",
+      "indonesian_annotated": "Sesudah kematian, tubuh manusia membusuk dan kembali menjadi debu.^a^ Namun, jiwa manusia tidak mati dan tidak tidur. Karena memiliki keberadaan yang tidak dapat binasa (*immortal existence*), jiwa itu segera kembali kepada Allah yang telah mengaruniakannya.^b^ Pada saat itu, jiwa orang-orang benar disempurnakan dalam kekudusan dan diterima di surga yang tertinggi. Di sana, mereka memandang wajah Allah dalam terang dan kemuliaan sambil menantikan penebusan penuh atas tubuh mereka.^c^ Sebaliknya, jiwa orang-orang jahat dilemparkan ke dalam neraka. Di sana, mereka tinggal dalam siksaan dan kegelapan yang paling pekat serta ditahan untuk penghakiman pada hari yang besar itu.^d^ Selain kedua tempat ini, Kitab Suci tidak mengakui tempat lain bagi jiwa yang telah terpisah dari tubuhnya.",
+      "scripture_proofs_id": [
+        {
+          "key": "a",
+          "ref_id": "Kej. 3:19; Kis. 13:36."
+        },
+        {
+          "key": "b",
+          "ref_id": "Luk. 23:43; Pkh. 12:7."
+        },
+        {
+          "key": "c",
+          "ref_id": "Ibr. 12:23; 2 Kor. 5:1, 6, 8; Flp. 1:23, dan Kis. 3:21, serta Ef. 4:10."
+        },
+        {
+          "key": "d",
+          "ref_id": "Luk. 16:23, 24; Kis. 1:25; Yud. ay. 6, 7; 1 Ptr. 3:19."
+        }
+      ],
+      "footnotes": [],
+      "proofs_en": [
+        {
+          "key": "a",
+          "ref_en": "Gen. 3:19; Acts 13:36."
+        },
+        {
+          "key": "b",
+          "ref_en": "Luke 23:43; Eccles. 12:7."
+        },
+        {
+          "key": "c",
+          "ref_en": "Heb. 12:23; 2 Cor. 5:1,6,8; Phil. 1:23, with Acts 3:21, and Eph. 4:10."
+        },
+        {
+          "key": "d",
+          "ref_en": "Luke 16:23,24; Acts 1:25; Jude v. 6,7; 1 Pet. 3:19."
+        }
+      ],
+      "is_rcf_revised": false,
+      "rcf_year": null
+    },
+    {
+      "section_id": "32.2",
+      "english_modern_annotated": "At the last day those who are alive shall not die but shall be changed.^e^ All the dead shall be raised up with their selfsame bodies, and no other (although with different qualities), which shall be united again with their souls forever.^f^",
+      "indonesian_annotated": "Pada hari terakhir, orang-orang yang masih hidup tidak akan mati, tetapi akan diubah.^e^ Semua orang mati akan dibangkitkan dengan tubuh mereka sendiri yang sama, bukan tubuh lain, meskipun dengan sifat yang berbeda. Tubuh itu akan dipersatukan kembali dengan jiwa mereka untuk selama-lamanya.^f^",
+      "scripture_proofs_id": [
+        {
+          "key": "e",
+          "ref_id": "1 Tes. 4:17; 1 Kor. 15:51, 52."
+        },
+        {
+          "key": "f",
+          "ref_id": "Ayb. 19:26, 27; 1 Kor. 15:42—44."
+        }
+      ],
+      "footnotes": [],
+      "proofs_en": [
+        {
+          "key": "e",
+          "ref_en": "1 Thess. 4:17; 1 Cor. 15:51,52."
+        },
+        {
+          "key": "f",
+          "ref_en": "Job 19:26,27; 1 Cor. 15:42—44."
+        }
+      ],
+      "is_rcf_revised": false,
+      "rcf_year": null
+    },
+    {
+      "section_id": "32.3",
+      "english_modern_annotated": "By the power of Christ the bodies of the unjust shall be raised to dishonour. The bodies of the just shall be raised to honour by his Spirit and brought into conformity with Christ’s own glorious body.^g^",
+      "indonesian_annotated": "Oleh kuasa Kristus, tubuh orang-orang yang tidak benar akan dibangkitkan untuk kehinaan. Tubuh orang-orang benar akan dibangkitkan oleh Roh-Nya untuk kehormatan dan dijadikan serupa dengan tubuh Kristus sendiri yang mulia.^g^",
+      "scripture_proofs_id": [
+        {
+          "key": "g",
+          "ref_id": "Kis. 24:15; Yoh. 5:28, 29; 1 Kor. 15:43; Flp. 3:21."
+        }
+      ],
+      "footnotes": [],
+      "proofs_en": [
+        {
+          "key": "g",
+          "ref_en": "Acts 24:15; John 5:28,29; 1 Cor. 15:43; Phil. 3:21."
+        }
+      ],
+      "is_rcf_revised": false,
+      "rcf_year": null
+    }
+  ],
+  "part": {
+    "num": "IX",
+    "en": "The Last Things",
+    "id": "Akhir Zaman"
+  }
+}
